@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: farhance_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: farhance_admin
+      POSTGRES_PASSWORD: farhance_dev_password
+      POSTGRES_DB: farhance_ai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U farhance_admin -d farhance_ai_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
